@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios - Proyecto Jovi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Proyecto Jovi 🎨</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html" class="active">📚 Ejercicios</a></li>
+            <li><a href="unete.html"> Únete</a></li>
+            <li><a href="publicaciones.html">📰 Publicaciones</a></li>
+            <li><a href="admin.html">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-admin-principal">👑 Administradora Principal</button>
+            <button class="btn-salir">🚪 Salir</button>
+        </div>
+    </nav>
+
+    <section class="hero-ejercicios">
+        <h1>🎮 ¡Aprende Jugando!</h1>
+        <p>Elige una materia y diviértete con las actividades interactivas</p>
+    </section>
+
+    <section class="materias-container">
+        <div class="materia-card" onclick="abrirMateria('matematicas')">
+            <div class="materia-icon">📐</div>
+            <h2>Matemáticas</h2>
+            <p>Sumas, restas y números</p>
+            <div class="materia-overlay">
+                <span>Ver actividades →</span>
+            </div>
+        </div>
+
+        <div class="materia-card" onclick="abrirMateria('artes')">
+            <div class="materia-icon">🎨</div>
+            <h2>Artes</h2>
+            <p>Colores y creatividad</p>
+            <div class="materia-overlay">
+                <span>Ver actividades →</span>
+            </div>
+        </div>
+
+        <div class="materia-card" onclick="abrirMateria('castellano')">
+            <div class="materia-icon">📖</div>
+            <h2>Castellano</h2>
+            <p>Lectura y escritura</p>
+            <div class="materia-overlay">
+                <span>Ver actividades →</span>
+            </div>
+        </div>
+
+        <div class="materia-card" onclick="abrirMateria('catalan')">
+            <div class="materia-icon">📕</div>
+            <h2>Catalán</h2>
+            <p>Aprenem català jugant</p>
+            <div class="materia-overlay">
+                <span>Ver actividades →</span>
+            </div>
+        </div>
+
+        <div class="materia-card" onclick="abrirMateria('historia')">
+            <div class="materia-icon">🏛️</div>
+            <h2>Historia</h2>
+            <p>Viaja en el tiempo</p>
+            <div class="materia-overlay">
+                <span>Ver actividades →</span>
+            </div>
+        </div>
+
+        <div class="materia-card" onclick="abrirMateria('ingles')">
+            <div class="materia-icon">🌍</div>
+            <h2>Inglés</h2>
+            <p>Learn English!</p>
+            <div class="materia-overlay">
+                <span>Ver actividades →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para actividades -->
+    <div id="actividadModal" class="modal-actividad">
+        <div class="modal-content-actividad">
+            <span class="close-modal" onclick="cerrarMateria()">&times;</span>
+            <div id="actividadesContainer"></div>
+        </div>
+    </div>
+
+    <script src="ejercicios.js"></script>
+</body>
+</html>
+<script>
+    // Verificar sesión al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isUserLoggedIn() && 
+            !window.location.href.includes('login.html') && 
+            !window.location.href.includes('unete.html')) {
+            // Opcional: Redirigir a login si no hay sesión
+            // window.location.href = 'login.html';
+        }
+        
+        // Actualizar información del usuario en navbar
+        if (isUserLoggedIn()) {
+            updateNavbarUserInfo();
+        }
+    });
+</script>

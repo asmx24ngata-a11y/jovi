@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Proyecto Jovi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Proyecto Jovi 🎨</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html">📚 Ejercicios</a></li>
+            <li><a href="unete.html">🌟 Únete</a></li>
+            <li><a href="publicaciones.html">📰 Publicaciones</a></li>
+            <li><a href="admin.html" class="active">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-admin-principal">👑 Administradora Principal</button>
+            <button class="btn-salir">🚪 Salir</button>
+        </div>
+    </nav>
+
+    <section class="admin-header">
+        <h1>👑 Panel de Administración</h1>
+        <p>📊 Gestión de usuarios y registros del sistema</p>
+    </section>
+
+    <section class="admin-stats">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3 id="totalUsuarios">0</h3>
+                <p>Total Usuarios</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"></div>
+            <div class="stat-info">
+                <h3 id="usuariosHoy">0</h3>
+                <p>Registrados Hoy</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🌐</div>
+            <div class="stat-info">
+                <h3 id="ipsUnicas">0</h3>
+                <p>IPs Únicas</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-content">
+        <div class="admin-toolbar">
+            <h2>📋 Registros de Usuarios</h2>
+            <div class="admin-actions">
+                <button class="btn-action" onclick="exportarDatos()">📥 Exportar Datos</button>
+                <button class="btn-action" onclick="actualizarRegistros()">🔄 Actualizar</button>
+                <button class="btn-action btn-danger" onclick="limpiarRegistros()">🗑️ Limpiar Todo</button>
+            </div>
+        </div>
+
+        <div class="tabla-container">
+            <table class="tabla-usuarios">
+                <thead>
+                    <tr>
+                        <th>🔢 ID</th>
+                        <th>👤 Nombre</th>
+                        <th>📧 Correo</th>
+                        <th>🔐 Contraseña</th>
+                        <th>🌐 IP</th>
+                        <th>📅 Fecha Registro</th>
+                        <th>⏰ Hora</th>
+                        <th>🎭 Rol</th>
+                        <th>⚡ Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaRegistros">
+                    <!-- Los registros se cargarán aquí -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+<script>
+    // Verificar sesión al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isUserLoggedIn() && 
+            !window.location.href.includes('login.html') && 
+            !window.location.href.includes('unete.html')) {
+            // Opcional: Redirigir a login si no hay sesión
+            // window.location.href = 'login.html';
+        }
+        
+        // Actualizar información del usuario en navbar
+        if (isUserLoggedIn()) {
+            updateNavbarUserInfo();
+        }
+    });
+</script>

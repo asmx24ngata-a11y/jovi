@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicaciones - Proyecto Jovi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🎨 Proyecto Jovi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html">📚 Ejercicios</a></li>
+            <li><a href="unete.html">🌟 Únete</a></li>
+            <li><a href="publicaciones.html" class="active">📰 Publicaciones</a></li>
+            <li><a href="admin.html">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-admin-principal">👑 Administradora</button>
+            <button class="btn-salir">🚪 Salir</button>
+            <a href="perfil.html" class="btn-profile-nav">
+                <img src="https://i.pravatar.cc/150?img=8" alt="Perfil" id="navProfileImage">
+            </a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="publicaciones-main">
+        <div class="publicaciones-container">
+            <!-- Feed de Publicaciones -->
+            <div class="feed-section">
+                <!-- Crear Publicación -->
+                <div class="create-post">
+                    <div class="create-post-header">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="Tu perfil" class="user-avatar" id="createPostAvatar">
+                        <input type="text" id="postInput" placeholder="¿Qué quieres compartir hoy?" onclick="openPostModal()">
+                    </div>
+                    <div class="create-post-actions">
+                        <button class="btn-action-post" onclick="openPostModal()">
+                            <i class="fas fa-image"></i>
+                            Foto/Video
+                        </button>
+                        <button class="btn-action-post" onclick="openPostModal()">
+                            <i class="fas fa-smile"></i>
+                            Sentimiento
+                        </button>
+                        <button class="btn-publicar" onclick="openPostModal()">
+                            Publicar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Publicaciones -->
+                <div id="feedPosts" class="feed-posts">
+                    <!-- Las publicaciones se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Perfil del Usuario -->
+                <a href="perfil.html" class="profile-card-link">
+                    <div class="profile-card">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="Tu perfil" class="profile-avatar" id="sidebarProfileImage">
+                        <div class="profile-info">
+                            <h4 id="sidebarProfileName">Tu Nombre</h4>
+                            <p id="sidebarProfileUsername">@tuusuario</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Sugerencias -->
+                <div class="suggestions-card">
+                    <h4>Sugerencias para ti</h4>
+                    <div class="suggestion-item">
+                        <img src="https://i.pravatar.cc/150?img=9" alt="Usuario">
+                        <div class="suggestion-info">
+                            <h5>Lucía García</h5>
+                            <p>Nuevo en Jovi</p>
+                        </div>
+                        <button class="btn-follow">Seguir</button>
+                    </div>
+                    <div class="suggestion-item">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="Usuario">
+                        <div class="suggestion-info">
+                            <h5>Miguel Ángel</h5>
+                            <p>Te sigue</p>
+                        </div>
+                        <button class="btn-follow">Seguir</button>
+                    </div>
+                    <div class="suggestion-item">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Usuario">
+                        <div class="suggestion-info">
+                            <h5>Sofía Martínez</h5>
+                            <p>Popular</p>
+                        </div>
+                        <button class="btn-follow">Seguir</button>
+                    </div>
+                </div>
+
+                <!-- Footer Links -->
+                <div class="sidebar-footer">
+                    <a href="#">Términos</a> • 
+                    <a href="#">Privacidad</a> • 
+                    <a href="#">Cookies</a>
+                    <p>© 2026 Proyecto Jovi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Crear Publicación -->
+    <div id="postModal" class="modal">
+        <div class="modal-content-post">
+            <div class="modal-header">
+                <h3>Crear Publicación</h3>
+                <span class="close-modal" onclick="closePostModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="post-preview">
+                    <img src="https://i.pravatar.cc/150?img=8" alt="Tu perfil" class="modal-avatar" id="modalAvatar">
+                    <div>
+                        <strong id="modalProfileName">Tu Nombre</strong>
+                        <p id="postTextPreview"></p>
+                    </div>
+                </div>
+                <textarea id="postTextarea" placeholder="¿Qué estás pensando?" rows="4"></textarea>
+                <div class="post-image-preview" id="postImagePreview"></div>
+                <div class="modal-actions">
+                    <label class="btn-upload-image">
+                        <i class="fas fa-camera"></i>
+                        Agregar Foto
+                        <input type="file" id="postImageInput" accept="image/*" onchange="previewImage(this)">
+                    </label>
+                    <button class="btn-publicar-post" onclick="createPost()">
+                        <i class="fas fa-paper-plane"></i>
+                        Publicar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Ver Imagen -->
+    <div id="imageModal" class="modal-image">
+        <span class="close-image-modal" onclick="closeImageModal()">&times;</span>
+        <img class="modal-image-content" id="modalImageContent">
+    </div>
+
+    <script src="publicaciones.js"></script>
+    <script>
+        // Menú Hamburguesa
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+    // Verificar sesión al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isUserLoggedIn() && 
+            !window.location.href.includes('login.html') && 
+            !window.location.href.includes('unete.html')) {
+            // Opcional: Redirigir a login si no hay sesión
+            // window.location.href = 'login.html';
+        }
+        
+        // Actualizar información del usuario en navbar
+        if (isUserLoggedIn()) {
+            updateNavbarUserInfo();
+        }
+    });
+</script>

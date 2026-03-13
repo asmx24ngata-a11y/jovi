@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Jovi - Aprendizaje Interactivo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🎨 Proyecto Jovi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">🏠 Inicio</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html">📚 Ejercicios</a></li>
+            <li><a href="unete.html">🌟 Únete</a></li>
+            <li><a href="publicaciones.html">📰 Publicaciones</a></li>
+            <li><a href="admin.html">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-admin-principal">👑 Administradora Principal</button>
+            <button class="btn-salir">🚪 Salir</button>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section Profesional -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">¡BIENVENIDOS!</span>
+                <span class="title-subtitle">Una experiencia educativa interactiva para aprender jugando</span>
+            </h1>
+            <p class="hero-description">
+                Descubre un mundo de aprendizaje divertido donde los niños pueden explorar, 
+                crear y desarrollar sus habilidades a través de actividades interactivas diseñadas 
+                por expertos en educación.
+            </p>
+            <div class="hero-buttons">
+                <a href="ejercicios.html" class="btn-primary">
+                    <i class="fas fa-play"></i>
+                    Comenzar Ahora
+                </a>
+                <a href="#caracteristicas" class="btn-secondary">
+                    <i class="fas fa-info-circle"></i>
+                    Saber Más
+                </a>
+            </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Desplázate hacia abajo</p>
+        </div>
+    </section>
+
+    <!-- Características -->
+    <section class="caracteristicas" id="caracteristicas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿Por qué elegirnos?</h2>
+                <p class="section-subtitle">Ofrecemos una educación integral con las mejores herramientas</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Aprendizaje Gamificado</h3>
+                    <p>Metodología basada en juegos que mantiene a los niños motivados y comprometidos con su aprendizaje.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Desarrollo Cognitivo</h3>
+                    <p>Actividades diseñadas para estimular el pensamiento crítico, la creatividad y la resolución de problemas.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Seguimiento Personalizado</h3>
+                    <p>Monitoreo del progreso de cada estudiante con reportes detallados para padres y educadores.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Entorno Seguro</h3>
+                    <p>Plataforma 100% segura y protegida, diseñada especialmente para el aprendizaje infantil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materias Destacadas -->
+    <section class="materias-destacadas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestras Materias</h2>
+                <p class="section-subtitle">Explora diferentes áreas del conocimiento</p>
+            </div>
+            
+            <div class="materias-showcase">
+                <div class="materia-showcase-item">
+                    <div class="materia-image" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800');">
+                        <div class="materia-overlay">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                    </div>
+                    <div class="materia-info">
+                        <h3>Matemáticas</h3>
+                        <p>Números, operaciones y lógica</p>
+                    </div>
+                </div>
+                
+                <div class="materia-showcase-item">
+                    <div class="materia-image" style="background-image: url('https://images.unsplash.com/photo-1460518451285-97b6aa326961?w=800');">
+                        <div class="materia-overlay">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                    </div>
+                    <div class="materia-info">
+                        <h3>Artes</h3>
+                        <p>Creatividad y expresión</p>
+                    </div>
+                </div>
+                
+                <div class="materia-showcase-item">
+                    <div class="materia-image" style="background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800');">
+                        <div class="materia-overlay">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="materia-info">
+                        <h3>Lenguaje</h3>
+                        <p>Lectura y escritura</p>
+                    </div>
+                </div>
+                
+                <div class="materia-showcase-item">
+                    <div class="materia-image" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800');">
+                        <div class="materia-overlay">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                    </div>
+                    <div class="materia-info">
+                        <h3>Historia</h3>
+                        <p>Conoce el pasado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para comenzar?</h2>
+                <p>Únete a nuestra comunidad educativa y descubre una nueva forma de aprender</p>
+                <div class="cta-buttons">
+                    <a href="unete.html" class="btn-cta-primary">
+                        <i class="fas fa-rocket"></i>
+                        Crear Cuenta Gratis
+                    </a>
+                    <a href="ejercicios.html" class="btn-cta-secondary">
+                        <i class="fas fa-arrow-right"></i>
+                        Ver Ejercicios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-profesional">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-palette"></i>
+                        <span>Proyecto Jovi</span>
+                    </div>
+                    <p>Educación interactiva de calidad para el desarrollo integral de los niños.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="ejercicios.html">Ejercicios</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@proyectojovi.com</li>
+                        <li><i class="fas fa-phone"></i> +34 123 456 789</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Barcelona, España</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Proyecto Jovi. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú Hamburguesa
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+    // Verificar sesión al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isUserLoggedIn() && 
+            !window.location.href.includes('login.html') && 
+            !window.location.href.includes('unete.html')) {
+            // Opcional: Redirigir a login si no hay sesión
+            // window.location.href = 'login.html';
+        }
+        
+        // Actualizar información del usuario en navbar
+        if (isUserLoggedIn()) {
+            updateNavbarUserInfo();
+        }
+    });
+</script>

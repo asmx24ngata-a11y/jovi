@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Proyecto Jovi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🎨 Proyecto Jovi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html">📚 Ejercicios</a></li>
+            <li><a href="unete.html">🌟 Únete</a></li>
+            <li><a href="publicaciones.html">📰 Publicaciones</a></li>
+            <li><a href="admin.html">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-admin-principal">👑 Administradora</button>
+            <button class="btn-salir">🚪 Salir</button>
+            <a href="perfil.html" class="btn-profile-nav">
+                <img src="https://i.pravatar.cc/150?img=8" alt="Perfil" id="navProfileImage">
+            </a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="profile-header-content">
+            <div class="profile-picture-section">
+                <div class="profile-picture-container">
+                    <img src="https://i.pravatar.cc/150?img=8" alt="Foto de perfil" id="profilePicture" class="profile-picture">
+                    <label for="profilePictureInput" class="edit-profile-picture" title="Cambiar foto">
+                        <i class="fas fa-camera"></i>
+                    </label>
+                    <input type="file" id="profilePictureInput" accept="image/*" onchange="updateProfilePicture(this)" hidden>
+                </div>
+                <div class="profile-verification-badge" id="verificationBadge" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            
+            <div class="profile-info-section">
+                <div class="profile-name-section">
+                    <h1 id="profileName">Tu Nombre</h1>
+                    <div class="profile-actions">
+                        <button class="btn-edit-profile" onclick="openEditModal()">
+                            <i class="fas fa-edit"></i>
+                            Editar Perfil
+                        </button>
+                        <button class="btn-share-profile" onclick="shareProfile()">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat" onclick="showMyPosts()">
+                        <span id="postsCount">0</span>
+                        <span>publicaciones</span>
+                    </div>
+                    <div class="stat" onclick="showFollowers()">
+                        <span id="followersCount">0</span>
+                        <span>seguidores</span>
+                    </div>
+                    <div class="stat" onclick="showFollowing()">
+                        <span id="followingCount">0</span>
+                        <span>seguidos</span>
+                    </div>
+                </div>
+                
+                <div class="profile-bio">
+                    <h3 id="profileUsername">@tuusuario</h3>
+                    <p id="profileBioText">Descripción del perfil</p>
+                    <div class="profile-details">
+                        <span id="profileGender"><i class="fas fa-venus-mars"></i> Género</span>
+                        <span id="profileLocation"><i class="fas fa-map-marker-alt"></i> Ubicación</span>
+                        <span id="profileWebsite"><i class="fas fa-link"></i> Sitio web</span>
+                    </div>
+                    <p id="profileEmail" class="profile-email">email@ejemplo.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Tabs -->
+    <section class="profile-tabs">
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('posts')">
+                <i class="fas fa-th"></i>
+                Publicaciones
+            </button>
+            <button class="tab-btn" onclick="switchTab('saved')">
+                <i class="fas fa-bookmark"></i>
+                Guardado
+            </button>
+            <button class="tab-btn" onclick="switchTab('tagged')">
+                <i class="fas fa-user-tag"></i>
+                Etiquetado
+            </button>
+        </div>
+    </section>
+
+    <!-- Profile Content -->
+    <section class="profile-content">
+        <div class="content-container" id="profilePostsGrid">
+            <!-- Las publicaciones del usuario se cargarán aquí -->
+        </div>
+    </section>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content-profile">
+            <div class="modal-header">
+                <h3>Editar Perfil</h3>
+                <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="profile-picture-upload">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="Foto actual" id="editProfilePicture" class="edit-profile-picture-preview">
+                        <label for="editProfilePictureInput" class="btn-change-picture">
+                            <i class="fas fa-camera"></i>
+                            Cambiar Foto
+                        </label>
+                        <input type="file" id="editProfilePictureInput" accept="image/*" onchange="previewEditPicture(this)" hidden>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editName">
+                                <i class="fas fa-user"></i>
+                                Nombre Completo *
+                            </label>
+                            <input type="text" id="editName" placeholder="Tu nombre" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editUsername">
+                                <i class="fas fa-at"></i>
+                                Usuario *
+                            </label>
+                            <input type="text" id="editUsername" placeholder="@tuusuario" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEmail">
+                                <i class="fas fa-envelope"></i>
+                                Correo Electrónico *
+                            </label>
+                            <input type="email" id="editEmail" placeholder="tu@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editPhone">
+                                <i class="fas fa-phone"></i>
+                                Teléfono
+                            </label>
+                            <input type="tel" id="editPhone" placeholder="+34 123 456 789">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editGender">
+                                <i class="fas fa-venus-mars"></i>
+                                Género
+                            </label>
+                            <select id="editGender">
+                                <option value="">Seleccionar</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro</option>
+                                <option value="no-especificar">Prefiero no especificar</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editLocation">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Ubicación
+                            </label>
+                            <input type="text" id="editLocation" placeholder="Ciudad, País">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editWebsite">
+                            <i class="fas fa-link"></i>
+                            Sitio Web
+                        </label>
+                        <input type="url" id="editWebsite" placeholder="https://tu-sitio.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBio">
+                            <i class="fas fa-info-circle"></i>
+                            Biografía
+                        </label>
+                        <textarea id="editBio" rows="3" placeholder="Cuéntanos sobre ti (máx 150 caracteres)" maxlength="150"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editCurrentPassword">
+                            <i class="fas fa-lock"></i>
+                            Contraseña Actual
+                        </label>
+                        <input type="password" id="editCurrentPassword" placeholder="••••••••">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editNewPassword">
+                                <i class="fas fa-key"></i>
+                                Nueva Contraseña
+                            </label>
+                            <input type="password" id="editNewPassword" placeholder="Mínimo 8 caracteres" minlength="8">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editConfirmPassword">
+                                <i class="fas fa-key"></i>
+                                Confirmar Nueva Contraseña
+                            </label>
+                            <input type="password" id="editConfirmPassword" placeholder="Repite la contraseña" minlength="8">
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions-profile">
+                        <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button>
+                        <button type="submit" class="btn-save">
+                            <i class="fas fa-save"></i>
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Followers/Following Modal -->
+    <div id="followersModal" class="modal">
+        <div class="modal-content-followers">
+            <div class="modal-header">
+                <h3 id="followersModalTitle">Seguidores</h3>
+                <span class="close-modal" onclick="closeFollowersModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="followersList" class="followers-list">
+                    <!-- Lista de seguidores/seguidos -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suggested Users Modal -->
+    <div id="suggestedUsersModal" class="modal">
+        <div class="modal-content-suggested">
+            <div class="modal-header">
+                <h3>Descubrir Personas</h3>
+                <span class="close-modal" onclick="closeSuggestedModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="suggestedUsersList" class="suggested-users-list">
+                    <!-- Usuarios sugeridos -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="perfil.js"></script>
+    <script>
+        // Menú Hamburguesa
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+    // Verificar sesión al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isUserLoggedIn() && 
+            !window.location.href.includes('login.html') && 
+            !window.location.href.includes('unete.html')) {
+            // Opcional: Redirigir a login si no hay sesión
+            // window.location.href = 'login.html';
+        }
+        
+        // Actualizar información del usuario en navbar
+        if (isUserLoggedIn()) {
+            updateNavbarUserInfo();
+        }
+    });
+</script>

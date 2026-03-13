@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Proyecto Jovi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🎨 Proyecto Jovi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="galeria.html">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html">📚 Ejercicios</a></li>
+            <li><a href="unete.html" class="active">🌟 Únete</a></li>
+            <li><a href="publicaciones.html">📰 Publicaciones</a></li>
+            <li><a href="admin.html">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="login.html" class="btn-login-nav">🔐 Iniciar Sesión</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-unete">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title-unete">
+                <span>🌟 ¡Únete a Nuestra Comunidad!</span>
+            </h1>
+            <p class="hero-description-unete">
+                Regístrate ahora y comienza una experiencia educativa única
+            </p>
+        </div>
+    </section>
+
+    <!-- Formulario de Registro -->
+    <section class="registro-section">
+        <div class="container">
+            <div class="registro-container">
+                <div class="registro-info">
+                    <h2>¿Por qué registrarte?</h2>
+                    <p>Únete a más de 500 familias que ya confían en nosotros</p>
+                    
+                    <div class="beneficios-list">
+                        <div class="beneficio-item">
+                            <div class="beneficio-icon">✅</div>
+                            <div class="beneficio-text">
+                                <h4>Acceso Ilimitado</h4>
+                                <p>A todas las actividades y ejercicios</p>
+                            </div>
+                        </div>
+                        
+                        <div class="beneficio-item">
+                            <div class="beneficio-icon">📊</div>
+                            <div class="beneficio-text">
+                                <h4>Seguimiento de Progreso</h4>
+                                <p>Reportes detallados del aprendizaje</p>
+                            </div>
+                        </div>
+                        
+                        <div class="beneficio-item">
+                            <div class="beneficio-icon">🎮</div>
+                            <div class="beneficio-text">
+                                <h4>Actividades Interactivas</h4>
+                                <p>Más de 100 ejercicios gamificados</p>
+                            </div>
+                        </div>
+                        
+                        <div class="beneficio-item">
+                            <div class="beneficio-icon">🔒</div>
+                            <div class="beneficio-text">
+                                <h4>Entorno Seguro</h4>
+                                <p>Plataforma 100% protegida para niños</p>
+                            </div>
+                        </div>
+                        
+                        <div class="beneficio-item">
+                            <div class="beneficio-icon">📱</div>
+                            <div class="beneficio-text">
+                                <h4>Acceso Multi-dispositivo</h4>
+                                <p>Disponible en PC, tablet y móvil</p>
+                            </div>
+                        </div>
+                        
+                        <div class="beneficio-item">
+                            <div class="beneficio-icon">💬</div>
+                            <div class="beneficio-text">
+                                <h4>Soporte 24/7</h4>
+                                <p>Atención personalizada siempre disponible</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="registro-form-container">
+                    <form class="registro-form" id="registroForm">
+                        <h3>Crear Cuenta</h3>
+                        <p>Completa el formulario para comenzar</p>
+                        
+                        <div class="form-group">
+                            <label for="nombre">
+                                <i class="fas fa-user"></i>
+                                Nombre Completo *
+                            </label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Correo Electrónico *
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">
+                                <i class="fas fa-phone"></i>
+                                Teléfono
+                            </label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+34 123 456 789">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Contraseña *
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" required minlength="8">
+                                <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye" id="togglePasswordIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm-password">
+                                <i class="fas fa-lock"></i>
+                                Confirmar Contraseña *
+                            </label>
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="Repite tu contraseña" required>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="terminos" name="terminos" required>
+                            <label for="terminos">
+                                Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-registro">
+                            <i class="fas fa-rocket"></i>
+                            Crear Cuenta Gratis
+                        </button>
+                        
+                        <div class="login-link">
+                            ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-profesional">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-palette"></i>
+                        <span>Proyecto Jovi</span>
+                    </div>
+                    <p>Educación interactiva de calidad para el desarrollo integral de los niños.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="ejercicios.html">Ejercicios</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="publicaciones.html">Publicaciones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@proyectojovi.com</li>
+                        <li><i class="fas fa-phone"></i> +34 123 456 789</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Barcelona, España</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Proyecto Jovi. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script>
+        // Menú Hamburguesa
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById('togglePasswordIcon');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        // Formulario de registro
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const terminos = document.getElementById('terminos').checked;
+            
+            // Validaciones
+            if (!nombre || !email || !password) {
+                showNotification('❌ Completa todos los campos obligatorios', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('❌ Las contraseñas no coinciden', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('❌ La contraseña debe tener al menos 8 caracteres', 'error');
+                return;
+            }
+            
+            if (!terminos) {
+                showNotification('❌ Debes aceptar los términos y condiciones', 'error');
+                return;
+            }
+            
+            // Datos del usuario
+            const formData = {
+                nombre: nombre,
+                email: email,
+                telefono: telefono,
+                password: password,
+                username: '@' + nombre.toLowerCase().replace(/ /g, ''),
+                genero: '',
+                ubicacion: '',
+                website: '',
+                bio: 'Nuevo usuario de Proyecto Jovi'
+            };
+            
+            // Registrar usuario
+            const success = register(formData);
+            
+            if (success) {
+                // Redirigir a index después de 2 segundos
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Verificar si ya está logueado
+        window.addEventListener('DOMContentLoaded', () => {
+            if (isUserLoggedIn()) {
+                showNotification('✅ Ya tienes una sesión activa', 'success');
+            }
+        });
+    </script>
+</body>
+</html>

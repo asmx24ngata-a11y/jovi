@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Galería Privada - Proyecto Jovi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🎨 Proyecto Jovi</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">🏠 Inicio</a></li>
+            <li><a href="galeria.html" class="active">🖼️ Galería</a></li>
+            <li><a href="ejercicios.html">📚 Ejercicios</a></li>
+            <li><a href="unete.html">🌟 Únete</a></li>
+            <li><a href="publicaciones.html">📰 Publicaciones</a></li>
+            <li><a href="admin.html">👑 Admin</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-admin-principal">👑 Administradora</button>
+            <button class="btn-salir">🚪 Salir</button>
+            <a href="perfil.html" class="btn-profile-nav">
+                <img src="https://i.pravatar.cc/150?img=8" alt="Perfil" id="navProfileImage">
+            </a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Gallery Header -->
+    <section class="gallery-header">
+        <div class="gallery-header-content">
+            <div class="gallery-privacy-badge">
+                <i class="fas fa-lock"></i>
+                <span>100% Privado - Solo tú puedes ver esto</span>
+            </div>
+            <h1>🖼️ Mi Galería Privada</h1>
+            <p>Tus fotos y recuerdos personales almacenados de forma segura</p>
+            <button class="btn-upload-gallery" onclick="openUploadModal()">
+                <i class="fas fa-cloud-upload-alt"></i>
+                Subir Imágenes
+            </button>
+        </div>
+    </section>
+
+    <!-- Gallery Stats -->
+    <section class="gallery-stats">
+        <div class="stats-container">
+            <div class="gallery-stat">
+                <i class="fas fa-image"></i>
+                <span id="totalImages">0</span>
+                <span>Imágenes</span>
+            </div>
+            <div class="gallery-stat">
+                <i class="fas fa-folder"></i>
+                <span id="totalAlbums">0</span>
+                <span>Álbumes</span>
+            </div>
+            <div class="gallery-stat">
+                <i class="fas fa-database"></i>
+                <span id="storageUsed">0 MB</span>
+                <span>Usado</span>
+            </div>
+            <div class="gallery-stat">
+                <i class="fas fa-shield-alt"></i>
+                <span>Privado</span>
+                <span>Seguridad</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Notice -->
+    <section class="privacy-notice">
+        <div class="container">
+            <div class="notice-content">
+                <i class="fas fa-lock"></i>
+                <div class="notice-text">
+                    <h3>🔒 Galería 100% Privada</h3>
+                    <p>Las imágenes que subas aquí son visibles <strong>SOLAMENTE PARA TI</strong>. Ni otros usuarios ni administradores pueden acceder a tu galería privada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Albums -->
+    <section class="gallery-albums">
+        <div class="container">
+            <div class="albums-header">
+                <h2>📁 Mis Álbumes</h2>
+                <button class="btn-create-album" onclick="createNewAlbum()">
+                    <i class="fas fa-plus"></i>
+                    Nuevo Álbum
+                </button>
+            </div>
+            <div class="albums-grid" id="albumsGrid">
+                <!-- Los álbumes se cargarán aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Images -->
+    <section class="gallery-images">
+        <div class="container">
+            <div class="images-header">
+                <h2>🖼️ Todas mis Imágenes</h2>
+                <div class="gallery-filters">
+                    <button class="filter-btn active" onclick="filterImages('all')">Todas</button>
+                    <button class="filter-btn" onclick="filterImages('recent')">Recientes</button>
+                    <button class="filter-btn" onclick="filterImages('favorites')">Favoritas</button>
+                    <button class="filter-btn" onclick="filterImages('albums')">Por Álbumes</button>
+                </div>
+            </div>
+            <div class="images-grid" id="imagesGrid">
+                <!-- Las imágenes se cargarán aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content-upload">
+            <div class="modal-header">
+                <h3><i class="fas fa-cloud-upload-alt"></i> Subir Imágenes Privadas</h3>
+                <span class="close-modal" onclick="closeUploadModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Arrastra imágenes aquí o haz clic para seleccionar</p>
+                    <span class="upload-hint">🔒 Solo visible para ti</span>
+                    <input type="file" id="imageInput" accept="image/*" multiple onchange="handleFileSelect(event)" hidden>
+                </div>
+                <div class="upload-preview" id="uploadPreview"></div>
+                <div class="upload-options">
+                    <div class="form-group">
+                        <label>Seleccionar Álbum</label>
+                        <select id="albumSelect">
+                            <option value="">Sin álbum (General)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción (Opcional)</label>
+                        <textarea id="imageDescription" rows="2" placeholder="Añade una descripción privada..."></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="markAsFavorite">
+                        <label for="markAsFavorite">Marcar como favorita</label>
+                    </div>
+                </div>
+                <button class="btn-upload-confirm" onclick="confirmUpload()">
+                    <i class="fas fa-upload"></i>
+                    Subir Imágenes de Forma Privada
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="imagePreviewModal" class="modal-image-preview">
+        <span class="close-preview" onclick="closeImagePreview()">&times;</span>
+        <div class="preview-content">
+            <img id="previewImage" src="" alt="Preview">
+            <div class="preview-actions">
+                <button onclick="toggleFavorite()" class="preview-action-btn" title="Favorito">
+                    <i class="far fa-heart" id="favoriteIcon"></i>
+                </button>
+                <button onclick="downloadImage()" class="preview-action-btn" title="Descargar">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button onclick="editImageInfo()" class="preview-action-btn" title="Editar información">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="deleteImage()" class="preview-action-btn delete" title="Eliminar">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="preview-info">
+                <h4 id="previewTitle">Información de la Imagen</h4>
+                <p id="previewDescription"></p>
+                <div class="preview-meta">
+                    <span id="previewDate"><i class="fas fa-calendar"></i> Fecha</span>
+                    <span id="previewSize"><i class="fas fa-database"></i> Tamaño</span>
+                    <span id="previewAlbum"><i class="fas fa-folder"></i> Álbum</span>
+                </div>
+                <div class="privacy-indicator">
+                    <i class="fas fa-lock"></i>
+                    <span>Solo tú puedes ver esta imagen</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Album Modal -->
+    <div id="createAlbumModal" class="modal">
+        <div class="modal-content-album">
+            <div class="modal-header">
+                <h3><i class="fas fa-folder-plus"></i> Crear Nuevo Álbum</h3>
+                <span class="close-modal" onclick="closeCreateAlbumModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Nombre del Álbum</label>
+                    <input type="text" id="albumNameInput" placeholder="Ej: Vacaciones 2026">
+                </div>
+                <div class="form-group">
+                    <label>Descripción (Privada)</label>
+                    <textarea id="albumDescriptionInput" rows="3" placeholder="Descripción del álbum..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Icono del Álbum</label>
+                    <div class="album-icons">
+                        <button class="album-icon-btn" onclick="selectAlbumIcon('📁')"><i class="fas fa-folder"></i></button>
+                        <button class="album-icon-btn" onclick="selectAlbumIcon('🏖️')"><i class="fas fa-umbrella-beach"></i></button>
+                        <button class="album-icon-btn" onclick="selectAlbumIcon('🎉')"><i class="fas fa-party-horn"></i></button>
+                        <button class="album-icon-btn" onclick="selectAlbumIcon('🎓')"><i class="fas fa-graduation-cap"></i></button>
+                        <button class="album-icon-btn" onclick="selectAlbumIcon('👨‍👩‍👧‍👦')"><i class="fas fa-users"></i></button>
+                        <button class="album-icon-btn" onclick="selectAlbumIcon('🎨')"><i class="fas fa-palette"></i></button>
+                    </div>
+                    <input type="hidden" id="selectedAlbumIcon" value="📁">
+                </div>
+                <button class="btn-create-album-confirm" onclick="confirmCreateAlbum()">
+                    <i class="fas fa-check"></i>
+                    Crear Álbum Privado
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Image Info Modal -->
+    <div id="editImageModal" class="modal">
+        <div class="modal-content-edit">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Editar Información</h3>
+                <span class="close-modal" onclick="closeEditImageModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="editImageDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Álbum</label>
+                    <select id="editImageAlbum">
+                        <option value="">Sin álbum</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="editImageFavorite">
+                    <label for="editImageFavorite">Marcar como favorita</label>
+                </div>
+                <button class="btn-save-changes" onclick="saveImageChanges()">
+                    <i class="fas fa-save"></i>
+                    Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="galeria-privada.js"></script>
+    <script>
+        // Menú Hamburguesa
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
+<script>
+    // Verificar sesión al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!isUserLoggedIn() && 
+            !window.location.href.includes('login.html') && 
+            !window.location.href.includes('unete.html')) {
+            // Opcional: Redirigir a login si no hay sesión
+            // window.location.href = 'login.html';
+        }
+        
+        // Actualizar información del usuario en navbar
+        if (isUserLoggedIn()) {
+            updateNavbarUserInfo();
+        }
+    });
+</script>
